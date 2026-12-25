@@ -1,6 +1,7 @@
 # Project Saiyin: Tunnel-Coupled Recirculating Fusion Architecture (TCRFA)
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![DOI](https://zenodo.org/badge/github/1511876971.svg)](https://doi.org/10.5281/zenodo.25642648)
 
 An open-science conceptual design proposal and phased validation roadmap for a hybrid magnetic fusion reactor architecture (**TCRFA**).
 
@@ -58,7 +59,8 @@ If you critique, simulate, adapt, or build upon this conceptual architecture, pl
   year         = {2026},
   month        = dec,
   version      = {1.0.0},
-  publisher    = {GitHub},
+  publisher    = {GitHub / Zenodo},
+  doi          = {10.5281/zenodo.25642648},
   url          = {https://github.com/jabrown2031/saiyin}
 }
 ```
