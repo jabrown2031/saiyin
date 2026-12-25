@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you reference this conceptual fusion architecture or research roadmap, please cite it using the metadata below."
+type: software
+title: "Project Saiyin: Tunnel-Coupled Recirculating Fusion Architecture (TCRFA)"
+abstract: "A conceptual open-science fusion reactor architecture and phased validation roadmap integrating same-plane tunnel-coupled plasma collision throats, wide helical drift-canceling capture mouths, pulsed traveling-wave peristaltic compression with inductive expansion recovery, and passive outer-curve magnetic-rigidity helium ash filtration."
+authors:
+  - alias: "jabrown2031"
+version: 1.0.0
+date-released: 2026-12-25
+# doi: "10.5281/zenodo.RECORD_ID"   # Uncomment and set after Zenodo release
+license: CC-BY-4.0
+url: "https://github.com/jabrown2031/saiyin"
+repository-code: "https://github.com/jabrown2031/saiyin"
+keywords:
+  - nuclear-fusion
+  - plasma-confinement
+  - stellarator
+  - field-reversed-configuration
+  - traveling-wave-compression
+  - magnetic-rigidity
+  - helium-ash-filtration
+  - conceptual-design

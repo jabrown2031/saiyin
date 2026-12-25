@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Saiyin: Tunnel-Coupled Recirculating Fusion Architecture (TCRFA)</title>
+  <meta name="description" content="Conceptual open-science whitepaper and phased validation roadmap for Project Saiyin (TCRFA), a hybrid magnetic fusion architecture combining a same-plane coupled collision throat, wide helical capture, pulsed traveling-wave compression, and passive magnetic-rigidity ash filtration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tcrfa-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-border: #5eead4;
+      --accent-ink: #115e59;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --warn-border: #fcd34d;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #263244;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --accent-border: rgba(45, 212, 191, 0.35);
+      --accent-ink: #99f6e4;
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --grid-line: rgba(148, 163, 184, 0.06);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Sticky Top Utility Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+    .topbar-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      margin-left: 0.5rem;
+      font-weight: 400;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.4rem 0.75rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    html.dark .btn-primary { color: #042f2e; }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .side-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      margin: 0 0 0.7rem;
+    }
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .toc-link {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.35rem 0.55rem;
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .toc-link:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+    .toc-link.active {
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+    .kv-list {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.35rem;
+    }
+    .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .kv-list dt { color: var(--text-soft); }
+    .kv-list dd {
+      margin: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* Paper Column */
+    .paper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.5rem 2.75rem;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .paper-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+    .pill {
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .pill-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-ink);
+    }
+    h1.doc-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.6rem;
+      color: var(--text);
+    }
+    .doc-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0 0 1.25rem;
+    }
+    .author-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin-bottom: 1.25rem;
+    }
+    .author-bar strong { color: var(--text); font-weight: 600; }
+    .abstract-box {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.35rem;
+    }
+    .abstract-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+      margin: 0 0 0.45rem;
+    }
+    .abstract-box p { margin: 0; font-size: 0.98rem; line-height: 1.62; color: var(--text); }
+
+    section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 5rem;
+    }
+    h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+    .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+    h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin: 1.4rem 0 0.5rem;
+      color: var(--text);
+    }
+    p { margin: 0 0 0.95rem; }
+    ul, ol { margin: 0 0 1rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.35rem; }
+
+    .cite-ref {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72em;
+      vertical-align: super;
+      line-height: 0;
+      text-decoration: none;
+      color: var(--accent);
+      padding: 0 0.12em;
+      font-weight: 600;
+    }
+    .cite-ref:hover { text-decoration: underline; }
+
+    .eq-block {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0 1.15rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      text-align: center;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    /* Figures */
+    figure {
+      margin: 1.5rem 0;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      break-inside: avoid;
+    }
+    figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    figcaption {
+      margin-top: 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+    figcaption strong { color: var(--text); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    th, td {
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84em;
+      background: var(--surface-alt);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 0.9rem 1.15rem;
+      margin: 1.1rem 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .callout strong { color: var(--warn); }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+    .phase-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      background: var(--surface-alt);
+      border-radius: 0 10px 10px 0;
+      padding: 0.9rem 1.1rem;
+      break-inside: avoid;
+    }
+    .phase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 0.3rem;
+    }
+    .phase-title { font-weight: 700; font-size: 0.94rem; color: var(--text); }
+    .phase-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+    }
+    .phase-card p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    /* References */
+    .ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .ref-list li {
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 0;
+      scroll-margin-top: 5.5rem;
+    }
+    .ref-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: var(--accent);
+      margin-right: 0.45rem;
+    }
+    .ref-list a {
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .ref-list a:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 60;
+      background: var(--text);
+      color: var(--surface);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .paper { padding: 1.75rem 1.35rem; }
+      .topbar-sub { display: none; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body, html.dark body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        background-image: none !important;
+        font-size: 11pt;
+      }
+      .layout { display: block; max-width: 100%; padding: 0; }
+      .paper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      section, figure, .table-wrap, .phase-card { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+      a { color: #000000 !important; text-decoration: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-tech-grid">
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="badge">TCRFA v1.0.0</span>
+        <span class="topbar-title">Project Saiyin<span class="topbar-sub">Tunnel-Coupled Recirculating Fusion Architecture</span></span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-copy-bibtex" type="button" title="Copy BibTeX citations">Cite (BibTeX)</button>
+        <button class="btn" id="btn-print" type="button" title="Print or save PDF">Print / PDF</button>
+        <button class="btn" id="btn-theme" type="button" aria-label="Toggle light and dark theme">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar no-print" aria-label="Table of contents and key parameters">
+      <div class="side-card">
+        <p class="side-label">Contents</p>
+        <nav>
+          <ul class="toc">
+            <li><a class="toc-link active" href="#sec-1">1. Scientific Rationale &amp; Framing</a></li>
+            <li><a class="toc-link" href="#sec-2">2. Recirculation &amp; Energy Pipeline</a></li>
+            <li><a class="toc-link" href="#sec-3">3. Architecture &amp; Ash Filtration</a></li>
+            <li><a class="toc-link" href="#sec-4">4. Phased Validation Roadmap</a></li>
+            <li><a class="toc-link" href="#sec-5">5. Physics Limits &amp; Scope Bounds</a></li>
+            <li><a class="toc-link" href="#sec-6">6. References &amp; Citations</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="side-card">
+        <p class="side-label">Key Parameters</p>
+        <dl class="kv-list">
+          <div class="kv-row"><dt>Architecture</dt><dd>TCRFA Loop</dd></div>
+          <div class="kv-row"><dt>Junction</dt><dd>Same-Plane Throat</dd></div>
+          <div class="kv-row"><dt>Confinement</dt><dd>Helical + Pulsed</dd></div>
+          <div class="kv-row"><dt>Ash Filter</dt><dd>B&rho; Outer Window</dd></div>
+          <div class="kv-row"><dt>Phase-1 Fuel</dt><dd>H / He &rarr; D&ndash;D</dd></div>
+          <div class="kv-row"><dt>Target Ideal</dt><dd>p&ndash;<sup>11</sup>B (Aneutronic)</dd></div>
+          <div class="kv-row"><dt>Version</dt><dd>1.0.0</dd></div>
+          <div class="kv-row"><dt>License</dt><dd>CC BY 4.0</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <article class="paper">
+      <div class="paper-header">
+        <div class="meta-strip">
+          <span class="pill pill-accent">Pre-Laboratory Concept Proposal</span>
+          <span class="pill">Magnetic Confinement</span>
+          <span class="pill">Pulsed Fusion</span>
+          <span class="pill">CC BY 4.0</span>
+        </div>
+        <h1 class="doc-title">Project Saiyin: Tunnel-Coupled Recirculating Fusion Architecture (TCRFA)</h1>
+        <p class="doc-subtitle">Synthesizing helical drift-canceling confinement, same-plane merge-compression collision throats, pulsed traveling-wave pumping, and passive magnetic-rigidity ash filtration.</p>
+        <div class="author-bar">
+          <span><strong>Author:</strong> <code>jabrown2031</code></span>
+          <span><strong>Release:</strong> v1.0.0 (2026-12-25)</span>
+          <span><strong>Repository:</strong> <code>github.com/jabrown2031/saiyin</code></span>
+        </div>
+        <div class="abstract-box">
+          <p class="abstract-label">Abstract &amp; Executive Summary</p>
+          <p>Modern fusion programs largely divide into steady-state closed loops (tokamaks and stellarators) and pulsed colliding-plasma devices (merge-compression Field-Reversed Configurations). Project Saiyin proposes a conceptual hybrid—the <strong>Tunnel-Coupled Recirculating Fusion Architecture (TCRFA)</strong>—that closes the plasma, fuel, and electrical recovery loops within a single variable-aperture toroidal system. Counter-directed plasma streams (<strong>Side A</strong> and <strong>Side B</strong>) converge co-planarly inside a high-field coupled throat to spike density-squared fusion yield, exit into a full-bore helically twisted capture mouth for wall avoidance and inductive recovery, pass an outer-curve magnetic-rigidity window tuned to vent helium ash, and undergo sequential traveling-wave peristaltic re-compression before returning to the throat.</p>
+        </div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <section id="sec-1">
+        <h2><span class="sec-num">01</span>Scientific Rationale &amp; Problem Framing</h2>
+        <p>By the mid-2020s, controlled fusion has demonstrated repeatable <em>scientific breakeven</em> in inertial confinement—notably at the National Ignition Facility (NIF), where target gain exceeded unity<a class="cite-ref" href="#ref-3">[3]</a>—while optimized superconducting stellarators such as Wendelstein 7-X proved dramatically reduced neoclassical energy transport<a class="cite-ref" href="#ref-4">[4]</a> and high-field tokamaks such as SPARC advanced compact net-energy designs using high-temperature superconductors<a class="cite-ref" href="#ref-5">[5]</a>. Commercial viability, however, still hinges on <em>engineering breakeven</em>: exporting net electricity after accounting for magnet power, heating, fuel recycling, and thermal/neutron resilience<a class="cite-ref" href="#ref-2">[2]</a>.</p>
+        <p>Each leading approach addresses one side of the trade-off:</p>
+        <ul>
+          <li><strong>Stellarators &amp; Tokamaks:</strong> Optimize long energy confinement time (&tau;<sub>E</sub>) inside a continuous toroidal loop, as originally motivated by helical rotational transform to cancel &nabla;<em>B</em> and curvature drifts<a class="cite-ref" href="#ref-1">[1]</a><a class="cite-ref" href="#ref-7">[7]</a>.</li>
+          <li><strong>Merge-Compression FRCs:</strong> Accelerate and collide plasma plasmoids to spike density and temperature in compact pulsed chambers with direct inductive energy recovery<a class="cite-ref" href="#ref-6">[6]</a>, but must contend with single-pass losses and repeated plasma re-formation.</li>
+        </ul>
+        <p>Because single-pass fuel burn fraction in fusion plasmas is typically only a few percent, unburned fuel must be captured, stripped of helium ash, and recirculated. TCRFA asks whether integrating a <strong>high-field same-plane collision throat</strong> directly into a <strong>helically twisted, traveling-wave recirculating loop</strong> can improve fuel utilization and wall-plug recovery relative to standalone single-pass or uniform-bore designs.</p>
+
+        <figure>
+          <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig1-title">
+            <title id="fig1-title">TCRFA Closed-Loop Magnetic Topology</title>
+            <defs>
+              <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+              </marker>
+              <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warn)" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="820" height="340" rx="10" fill="var(--surface)" stroke="var(--border)" />
+            <!-- Outer recirculation loop track -->
+            <path d="M 330 165 C 240 60, 75 75, 75 170 C 75 265, 240 280, 330 175" fill="none" stroke="var(--border-strong)" stroke-width="46" stroke-linecap="round" />
+            <path d="M 490 165 C 580 60, 745 75, 745 170 C 745 265, 580 280, 490 175" fill="none" stroke="var(--border-strong)" stroke-width="46" stroke-linecap="round" />
+            <!-- Inner plasma path -->
+            <path d="M 330 165 C 240 60, 75 75, 75 170 C 75 265, 240 280, 330 175" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="10 6" marker-mid="url(#arrow-teal)" />
+            <path d="M 490 165 C 580 60, 745 75, 745 170 C 745 265, 580 280, 490 175" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="10 6" marker-mid="url(#arrow-teal)" />
+            <!-- Helical twist hints -->
+            <path d="M 110 130 C 125 155, 95 185, 110 210" fill="none" stroke="var(--blue)" stroke-width="2" />
+            <path d="M 710 130 C 695 155, 725 185, 710 210" fill="none" stroke="var(--blue)" stroke-width="2" />
+            <!-- Coupled central collision throat -->
+            <rect x="315" y="138" width="190" height="64" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" />
+            <text x="410" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="var(--text)">Coupled Collision Throat</text>
+            <text x="410" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--accent-ink)">Side A &harr; Side B | Peak n, B_max</text>
+            <!-- Outer-curve magnetic window & helium exhaust -->
+            <rect x="36" y="142" width="18" height="56" rx="4" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="2" />
+            <line x1="36" y1="170" x2="10" y2="170" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#arrow-amber)" />
+            <text x="12" y="128" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="var(--warn)">He Ash Vent</text>
+            <text x="12" y="140" font-family="Inter, sans-serif" font-size="9.5" fill="var(--text-soft)">(Outer B&rho; Window)</text>
+            <!-- Right-side traveling-wave coils -->
+            <rect x="595" y="76" width="16" height="44" rx="3" fill="var(--violet-soft)" stroke="var(--violet)" stroke-width="1.5" />
+            <rect x="642" y="92" width="16" height="44" rx="3" fill="var(--violet-soft)" stroke="var(--violet)" stroke-width="1.5" />
+            <rect x="688" y="122" width="16" height="44" rx="3" fill="var(--violet-soft)" stroke="var(--violet)" stroke-width="1.5" />
+            <!-- Labels -->
+            <text x="205" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--text)">Wide Twisted Capture Mouth</text>
+            <text x="205" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--text-soft)">Full-bore helical field + inductive pickup</text>
+            <text x="615" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--text)">Pulsed Traveling-Wave Arc</text>
+            <text x="615" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--text-soft)">Peristaltic push + adiabatic compression</text>
+            <text x="410" y="308" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--text-muted)">Same-plane figure-8 / coupled-ring recirculation topology avoiding perpendicular field-crossing nulls</text>
+            <text x="410" y="325" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--text-soft)">Side A (left loop) and Side B (right loop) synchronize into shared high-field compression channel</text>
+          </svg>
+          <figcaption><strong>Figure 1.</strong> Conceptual TCRFA closed-loop topology. Exiting plasma vectors enter a wide, helically twisted capture mouth, cool slightly at the outer-curve magnetic window for helium ash removal, and are peristaltically re-compressed by sequentially pulsed coils back into the same-plane coupled collision throat.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="sec-2">
+        <h2><span class="sec-num">02</span>Recirculation &amp; Energy Pipeline</h2>
+        <p>The operational cycle coordinates four physical stages across each plasma packet trajectory:</p>
+
+        <h3>2.1 Density-Squared Throat Scaling</h3>
+        <p>In the shared high-field throat, volumetric fusion reaction rate scales with the product of reactant densities and the temperature-dependent reactivity:</p>
+        <div class="eq-block">R = n<sub>1</sub> n<sub>2</sub> &langle;&sigma;v&rangle; &nbsp;&nbsp;(&prop; n<sup>2</sup> &langle;&sigma;v&rangle; for equal-density reactants)</div>
+        <p>Merging Side A and Side B co-planarly inside a tight magnetic channel spikes local density <em>n</em> while avoiding the severe magnetic null-point cancellation of orthogonal intersecting loops.</p>
+
+        <h3>2.2 Adiabatic Re-Compression vs. Static Mirror Reflection</h3>
+        <p>As plasma moves from the wide capture mouth (<em>B</em><sub>min</sub>) toward the narrow throat (<em>B</em><sub>max</sub>), conservation of the first adiabatic invariant governs transverse heating:</p>
+        <div class="eq-block">&mu; = (m v<sub>&perp;</sub><sup>2</sup>) / (2B) = const.</div>
+        <p>While increasing <em>B</em> smoothly compresses and heats the plasma, a <em>static</em> converging field converts forward speed (<em>v</em><sub>&parallel;</sub>) into perpendicular gyration, reflecting particles backward via the magnetic mirror effect. Sequentially pulsed coils generate a <strong>traveling magnetic wave</strong> <em>B(z &minus; v<sub>wave</sub>t)</em> to supply forward axial thrust against the rising field gradient.</p>
+
+        <figure>
+          <svg viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig2-title">
+            <title id="fig2-title">TCRFA Operational Pipeline Flowchart</title>
+            <defs>
+              <marker id="flow-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-soft)" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="820" height="170" rx="10" fill="var(--surface)" stroke="var(--border)" />
+            <!-- Boxes -->
+            <rect x="24" y="42" width="160" height="72" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+            <text x="104" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="var(--text)">1. Coupled Throat</text>
+            <text x="104" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--accent-ink)">Peak n, B_max fusion</text>
+
+            <rect x="224" y="42" width="165" height="72" rx="9" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.8" />
+            <text x="306" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="var(--text)">2. Wide Capture</text>
+            <text x="306" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--blue)">Helical + &Delta;&Phi;/&Delta;t pickup</text>
+
+            <rect x="429" y="42" width="165" height="72" rx="9" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.8" />
+            <text x="511" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="var(--text)">3. B&rho; Ash Window</text>
+            <text x="511" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--warn)">Vent He / retain H+</text>
+
+            <rect x="634" y="42" width="162" height="72" rx="9" fill="var(--violet-soft)" stroke="var(--violet)" stroke-width="1.8" />
+            <text x="715" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="var(--text)">4. Pulsed Drive</text>
+            <text x="715" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--violet)">Wave push &rarr; re-heat</text>
+
+            <!-- Forward Arrows -->
+            <line x1="184" y1="78" x2="222" y2="78" stroke="var(--text-soft)" stroke-width="2" marker-end="url(#flow-arr)" />
+            <line x1="389" y1="78" x2="427" y2="78" stroke="var(--text-soft)" stroke-width="2" marker-end="url(#flow-arr)" />
+            <line x1="594" y1="78" x2="632" y2="78" stroke="var(--text-soft)" stroke-width="2" marker-end="url(#flow-arr)" />
+            <!-- Return feedback path -->
+            <path d="M 715 114 L 715 142 L 104 142 L 104 116" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#flow-arr)" />
+            <text x="410" y="137" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--accent-ink)">Recirculated fuel + recovered capacitor energy feed next pulse</text>
+          </svg>
+          <figcaption><strong>Figure 2.</strong> Integrated fuel, momentum, and electrical recovery pipeline. Post-collision plasma expansion drives inductive pickup in Stage 2 to offset switching energy required by Stage 4 pulsed coils.</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Field Regime</th>
+                <th>Aperture</th>
+                <th>Primary Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Collision Throat</strong></td>
+                <td>Peak (<code>B_max</code>)</td>
+                <td>Narrow</td>
+                <td>Co-planar coupling of Side A &amp; Side B streams for peak <em>n</em><sup>2</sup> yield</td>
+              </tr>
+              <tr>
+                <td><strong>Capture Mouth</strong></td>
+                <td>Low–Mod (<code>B_min</code>)</td>
+                <td>Near full bore</td>
+                <td>Intercept exiting vector without wall impact; inductive energy recovery</td>
+              </tr>
+              <tr>
+                <td><strong>Magnetic Window</strong></td>
+                <td>Tuned (<code>B_win</code>)</td>
+                <td>Wide outer curve</td>
+                <td>Passive rigidity-based ash separation in calm, directed flow</td>
+              </tr>
+              <tr>
+                <td><strong>Compression Arc</strong></td>
+                <td>Pulsed wave <code>B(z,t)</code></td>
+                <td>Converging</td>
+                <td>Peristaltic axial acceleration and progressive adiabatic re-heating</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="sec-3">
+        <h2><span class="sec-num">03</span>Architecture &amp; Passive Magnetic-Rigidity Filtration</h2>
+        <p>Closing the plasma loop creates an accumulation risk: fusion-produced helium ash dilutes reacting fuel and increases radiative losses. Inspired by plasma mass-filter concepts<a class="cite-ref" href="#ref-8">[8]</a>, TCRFA places a passive <strong>outer-curve magnetic window</strong> governed by magnetic rigidity (<em>B&rho;</em>):</p>
+        <div class="eq-block">B&rho; = p / q = (m v) / q</div>
+
+        <figure>
+          <svg viewBox="0 0 820 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig3-title">
+            <title id="fig3-title">Outer-Curve Magnetic Rigidity Window</title>
+            <defs>
+              <marker id="arr-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+              </marker>
+              <marker id="arr-he" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warn)" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="820" height="230" rx="10" fill="var(--surface)" stroke="var(--border)" />
+            <!-- Tuned magnetic barrier zone -->
+            <rect x="330" y="30" width="170" height="170" rx="8" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="6 4" />
+            <text x="415" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="var(--blue)">Magnetic Window (B_win)</text>
+            <!-- Incoming directed stream -->
+            <line x1="60" y1="120" x2="320" y2="120" stroke="var(--text-muted)" stroke-width="3" />
+            <text x="190" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--text)">Directed, Cool Outer Flow</text>
+            <text x="190" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--text-soft)">H+ (m/q=1) + He2+/He+/He0</text>
+            <!-- H+ bent back into loop -->
+            <path d="M 320 120 C 405 120, 425 182, 540 182 L 730 182" fill="none" stroke="var(--accent)" stroke-width="3" marker-end="url(#arr-h)" />
+            <text x="640" y="171" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--accent-ink)">H+ Retained (lower B&rho;)</text>
+            <!-- He exits across barrier -->
+            <path d="M 320 120 C 425 118, 480 86, 730 74" fill="none" stroke="var(--warn)" stroke-width="3" marker-end="url(#arr-he)" />
+            <text x="635" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--warn)">He Ash Escapes (2&times; B&rho; / neutral)</text>
+            <!-- Exhaust manifold box -->
+            <rect x="742" y="52" width="56" height="44" rx="6" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.5" />
+            <text x="770" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--warn)">Pump</text>
+            <!-- Loop return box -->
+            <rect x="742" y="160" width="56" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+            <text x="770" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--accent-ink)">Loop</text>
+          </svg>
+          <figcaption><strong>Figure 3.</strong> Outer-curve magnetic window principle. Under equal forward flow velocity (or partial recombination to He<sup>+</sup> / He<sup>0</sup>), helium exhibits higher magnetic rigidity than H<sup>+</sup> and passes outward into a pumped exhaust plenum.</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Plasma Condition</th>
+                <th>H<sup>+</sup> Rigidity (<em>B&rho;</em>)</th>
+                <th>Helium Rigidity (<em>B&rho;</em>)</th>
+                <th>Separable by <em>B&rho;</em> Alone?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Directed flow (equal velocity <em>v</em>)</strong></td>
+                <td><em>v</em></td>
+                <td><strong>2<em>v</em></strong> (He<sup>2+</sup>)</td>
+                <td><strong>Yes</strong> &mdash; 2&times; rigidity gap</td>
+              </tr>
+              <tr>
+                <td><strong>Thermalized (equal kinetic energy <em>E</em>)</strong></td>
+                <td>&radic;(2<em>E</em>)</td>
+                <td>&radic;(2<em>E</em>) (He<sup>2+</sup>)</td>
+                <td><strong>No</strong> &mdash; H<sup>+</sup> moves 2&times; faster</td>
+              </tr>
+              <tr>
+                <td><strong>Singly ionized He<sup>+</sup> (equal <em>E</em>)</strong></td>
+                <td>&radic;(2<em>E</em>)</td>
+                <td><strong>2&radic;(2<em>E</em>)</strong></td>
+                <td><strong>Yes</strong> &mdash; 2&times; rigidity gap</td>
+              </tr>
+              <tr>
+                <td><strong>Neutral He<sup>0</sup></strong></td>
+                <td>&radic;(2<em>E</em>)</td>
+                <td><strong>&infin;</strong></td>
+                <td><strong>Yes</strong> &mdash; unaffected by <em>B</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Fuel Progression Strategy</h3>
+        <p>While the long-term ideal is common hydrogen yielding clean helium via aneutronic proton–boron-11 (<code>p + ¹¹B → 3 ⁴He</code>)—where first magnetically confined measurements have been reported<a class="cite-ref" href="#ref-9">[9]</a>—extreme temperatures (&gt;10<sup>9</sup> K) and bremsstrahlung X-ray losses make p–<sup>11</sup>B far harder than deuterium–tritium (D–T) or deuterium–deuterium (D–D). TCRFA therefore adopts a staged fuel sequence: <strong>H/He non-fusion plasma</strong> (geometry and window testing) &rarr; <strong>D–D / D–T</strong> (compression and gain characterization) &rarr; <strong>D–<sup>3</sup>He / p–<sup>11</sup>B</strong> (long-term low-neutron target).</p>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="sec-4">
+        <h2><span class="sec-num">04</span>Phased Validation Roadmap</h2>
+        <div class="timeline">
+          <div class="phase-card">
+            <div class="phase-head">
+              <span class="phase-title">Phase 0 &mdash; MHD &amp; PIC Computational Modeling</span>
+              <span class="phase-tag">Gate 0</span>
+            </div>
+            <p>Simulate same-plane coupled-throat field topology, helical capture drift cancellation, and pulsed traveling-wave coil sequences. <strong>Falsification metric:</strong> quantify X-point leakage fraction, mirror bounce losses, and net inductive recovery vs. resistive/switching overhead.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-head">
+              <span class="phase-title">Phase 1 &mdash; Cold-Plasma Toroidal Testbed (H / He)</span>
+              <span class="phase-tag">Gate 1</span>
+            </div>
+            <p>Construct a scaled non-fusion loop featuring the wide helical capture mouth, sequentially pulsed compression coils, and outer-curve magnetic window. <strong>Falsification metric:</strong> verify directed forward pumping through the throat and measure empirical He/H separation efficiency vs. fuel loss.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-head">
+              <span class="phase-title">Phase 2 &mdash; Coupled-Throat Compression (Trace D&ndash;D)</span>
+              <span class="phase-tag">Gate 2</span>
+            </div>
+            <p>Operate high-field synchronized Side A / Side B compression pulses using trace deuterium. <strong>Falsification metric:</strong> characterize peak density (<em>n</em>), temperature (<em>T</em>), and round-trip capacitor recovery efficiency (&eta;<sub>rec</sub>) from post-collision expansion.</p>
+          </div>
+          <div class="phase-card">
+            <div class="phase-head">
+              <span class="phase-title">Phase 3 &mdash; Breakeven Pilot &amp; Fuel-Cycle Assessment</span>
+              <span class="phase-tag">Gate 3</span>
+            </div>
+            <p>Scale magnetic field strength (REBCO HTS base coils + fast trim coils) and pulse repetition rate to evaluate scientific (<em>Q</em> &gt; 1) and engineering (<em>Q</em><sub>e</sub> &gt; 1) breakeven, including viability of transitioning toward low-neutron fuels.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section id="sec-5">
+        <h2><span class="sec-num">05</span>Calibration, Physics Limits &amp; Scope Bounds</h2>
+        <div class="callout">
+          <strong>Honest Scope Notice:</strong> TCRFA is a conceptual systems synthesis, not a validated reactor design. Any serious evaluation must confront the following fundamental physics and engineering constraints before scaling hardware.
+        </div>
+        <ul>
+          <li><strong>Coulomb Scattering vs. Fusion Cross-Section:</strong> Elastic ion–ion scattering occurs orders of magnitude more frequently than fusion reactions. Side A and Side B streams rapidly thermalize rather than rebounding coherently; throat yield must therefore rely on bulk density/compression rather than idealized beam reflections.</li>
+          <li><strong>X-Point &amp; Reconnection Leakage:</strong> Even co-planar merging forms a magnetic separatrix/X-point where field lines split and reconnect, creating potential edge-leak pathways that require active MHD control.</li>
+          <li><strong>Wall-Plug Efficiency (&eta;<sub>rec</sub>):</strong> Driving fast pulsed coils introduces <em>I</em><sup>2</sup><em>R</em>, switching, and inductive losses. Achieving net electricity requires high round-trip inductive energy recovery inside the wide capture mouth.</li>
+          <li><strong>Turbulent Mixing at the Ash Window:</strong> Plasma turbulence opposes neat radial mass stratification. If the magnetic window vents excessive unburned hydrogen alongside helium ash, loop efficiency collapses.</li>
+          <li><strong>Beta (&beta;) Limit &amp; Throat Heat Flux:</strong> Concentrating peak plasma pressure and fusion output in a narrow coupled channel creates severe Lorentz structural stresses and localized first-wall heat loads (MW/m<sup>2</sup>).</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section id="sec-6">
+        <h2><span class="sec-num">06</span>References &amp; Citations</h2>
+        <ol class="ref-list">
+          <li id="ref-1"><span class="ref-num">[1]</span>L. Spitzer, Jr. (1958). &ldquo;The Stellarator Concept.&rdquo; <em>The Physics of Fluids</em>, 1(4), 253&ndash;264. <a href="https://doi.org/10.1063/1.1705883" target="_blank" rel="noopener">doi:10.1063/1.1705883</a></li>
+          <li id="ref-2"><span class="ref-num">[2]</span>J. D. Lawson (1957). &ldquo;Some Criteria for a Power Producing Thermonuclear Reactor.&rdquo; <em>Proceedings of the Physical Society. Section B</em>, 70(1), 6&ndash;10. <a href="https://doi.org/10.1088/0370-1301/70/1/303" target="_blank" rel="noopener">doi:10.1088/0370-1301/70/1/303</a></li>
+          <li id="ref-3"><span class="ref-num">[3]</span>H. Abu-Shawareb et al. (2024). &ldquo;Achievement of Target Gain Larger than Unity in an Inertial Fusion Experiment.&rdquo; <em>Physical Review Letters</em>, 132(6), 065102. <a href="https://doi.org/10.1103/PhysRevLett.132.065102" target="_blank" rel="noopener">doi:10.1103/PhysRevLett.132.065102</a></li>
+          <li id="ref-4"><span class="ref-num">[4]</span>C. D. Beidler et al. (2021). &ldquo;Demonstration of reduced neoclassical energy transport in Wendelstein 7-X.&rdquo; <em>Nature</em>, 596, 221&ndash;226. <a href="https://doi.org/10.1038/s41586-021-03687-w" target="_blank" rel="noopener">doi:10.1038/s41586-021-03687-w</a></li>
+          <li id="ref-5"><span class="ref-num">[5]</span>A. J. Creely et al. (2020). &ldquo;Overview of the SPARC tokamak.&rdquo; <em>Journal of Plasma Physics</em>, 86(5), 865860502. <a href="https://doi.org/10.1017/S0022377820001257" target="_blank" rel="noopener">doi:10.1017/S0022377820001257</a></li>
+          <li id="ref-6"><span class="ref-num">[6]</span>M. Tuszewski (1988). &ldquo;Field reversed configurations.&rdquo; <em>Nuclear Fusion</em>, 28(11), 2033&ndash;2092. <a href="https://doi.org/10.1088/0029-5515/28/11/008" target="_blank" rel="noopener">doi:10.1088/0029-5515/28/11/008</a></li>
+          <li id="ref-7"><span class="ref-num">[7]</span>D. T. Anderson, J. M. Canik, C. C. Hegna, &amp; C. M. Mowry (2025). &ldquo;A comprehensive, unified baseline physics design for the type one energy stellarator fusion pilot power plant, &lsquo;Infinity Two&rsquo;.&rdquo; <em>Journal of Plasma Physics</em>. <a href="https://doi.org/10.1017/S0022377825000297" target="_blank" rel="noopener">doi:10.1017/S0022377825000297</a></li>
+          <li id="ref-8"><span class="ref-num">[8]</span>T. Ohkawa &amp; R. L. Miller (2002). &ldquo;Band gap ion mass filter.&rdquo; <em>Physics of Plasmas</em>, 9(12), 5116&ndash;5120. <a href="https://doi.org/10.1063/1.1523930" target="_blank" rel="noopener">doi:10.1063/1.1523930</a></li>
+          <li id="ref-9"><span class="ref-num">[9]</span>R. M. Magee et al. (2023). &ldquo;First measurements of p<sup>11</sup>B fusion in a magnetically confined plasma.&rdquo; <em>Nature Communications</em>, 14, 955. <a href="https://doi.org/10.1038/s41467-023-36655-1" target="_blank" rel="noopener">doi:10.1038/s41467-023-36655-1</a></li>
+        </ol>
+      </section>
+
+      <footer>
+        <span>Project Saiyin (TCRFA) &middot; Version <code>1.0.0</code> &middot; Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
+        <span>Pre-Laboratory Conceptual &amp; Theoretical Architecture &mdash; Non-Operational Proposal</span>
+      </footer>
+    </article>
+  </main>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite">BibTeX copied to clipboard</div>
+
+  <pre id="bibtex-source" hidden>@misc{project_saiyin_2026,
+  author       = {jabrown2031},
+  title        = {Project Saiyin: Tunnel-Coupled Recirculating Fusion Architecture (TCRFA)},
+  year         = {2026},
+  month        = dec,
+  version      = {1.0.0},
+  publisher    = {GitHub},
+  url          = {https://github.com/jabrown2031/saiyin}
+}
+
+@article{spitzer_1958_stellarator,
+  author  = {Spitzer, Lyman, Jr.},
+  title   = {The Stellarator Concept},
+  journal = {The Physics of Fluids},
+  year    = {1958},
+  volume  = {1},
+  number  = {4},
+  pages   = {253--264},
+  doi     = {10.1063/1.1705883}
+}
+
+@article{lawson_1957_criteria,
+  author  = {Lawson, J. D.},
+  title   = {Some Criteria for a Power Producing Thermonuclear Reactor},
+  journal = {Proceedings of the Physical Society. Section B},
+  year    = {1957},
+  volume  = {70},
+  number  = {1},
+  pages   = {6--10},
+  doi     = {10.1088/0370-1301/70/1/303}
+}
+
+@article{abushawareb_2024_nif,
+  author  = {Abu-Shawareb, H. and others},
+  title   = {Achievement of Target Gain Larger than Unity in an Inertial Fusion Experiment},
+  journal = {Physical Review Letters},
+  year    = {2024},
+  volume  = {132},
+  number  = {6},
+  pages   = {065102},
+  doi     = {10.1103/PhysRevLett.132.065102}
+}
+
+@article{beidler_2021_w7x,
+  author  = {Beidler, C. D. and others},
+  title   = {Demonstration of reduced neoclassical energy transport in Wendelstein 7-X},
+  journal = {Nature},
+  year    = {2021},
+  volume  = {596},
+  pages   = {221--226},
+  doi     = {10.1038/s41586-021-03687-w}
+}
+
+@article{creely_2020_sparc,
+  author  = {Creely, A. J. and others},
+  title   = {Overview of the SPARC tokamak},
+  journal = {Journal of Plasma Physics},
+  year    = {2020},
+  volume  = {86},
+  number  = {5},
+  pages   = {865860502},
+  doi     = {10.1017/S0022377820001257}
+}
+
+@article{tuszewski_1988_frc,
+  author  = {Tuszewski, M.},
+  title   = {Field reversed configurations},
+  journal = {Nuclear Fusion},
+  year    = {1988},
+  volume  = {28},
+  number  = {11},
+  pages   = {2033--2092},
+  doi     = {10.1088/0029-5515/28/11/008}
+}
+
+@article{anderson_2025_infinitytwo,
+  author  = {Anderson, D. T. and Canik, J. M. and Hegna, C. C. and Mowry, C. M.},
+  title   = {A comprehensive, unified baseline physics design for the type one energy stellarator fusion pilot power plant, 'Infinity Two'},
+  journal = {Journal of Plasma Physics},
+  year    = {2025},
+  doi     = {10.1017/S0022377825000297}
+}
+
+@article{ohkawa_2002_bandgap,
+  author  = {Ohkawa, T. and Miller, R. L.},
+  title   = {Band gap ion mass filter},
+  journal = {Physics of Plasmas},
+  year    = {2002},
+  volume  = {9},
+  number  = {12},
+  pages   = {5116--5120},
+  doi     = {10.1063/1.1523930}
+}
+
+@article{magee_2023_p11b,
+  author  = {Magee, R. M. and others},
+  title   = {First measurements of p11B fusion in a magnetically confined plasma},
+  journal = {Nature Communications},
+  year    = {2023},
+  volume  = {14},
+  pages   = {955},
+  doi     = {10.1038/s41467-023-36655-1}
+}</pre>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('toast');
+      var toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2400);
+      }
+
+      document.getElementById('btn-theme').addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('tcrfa-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      document.getElementById('btn-print').addEventListener('click', function () {
+        window.print();
+      });
+
+      document.getElementById('btn-copy-bibtex').addEventListener('click', function () {
+        var text = document.getElementById('bibtex-source').textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('BibTeX citations copied');
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('BibTeX citations copied');
+          } catch (e) {
+            showToast('Copy failed — please select manually');
+          }
+          document.body.removeChild(ta);
+        }
+      });
+
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+      var sections = tocLinks.map(function (link) {
+        return document.querySelector(link.getAttribute('href'));
+      }).filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = '#' + entry.target.id;
+              tocLinks.forEach(function (l) {
+                l.classList.toggle('active', l.getAttribute('href') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-18% 0px -65% 0px' });
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+    })();
+  </script>
+</body>
+</html>
